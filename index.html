@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>weather app</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Parallax background layers -->
+  <div id="sky"></div>
+  <div id="parallax">
+    <div class="layer far-hills" data-depth="0.1"></div>
+    <div class="layer mid-hills" data-depth="0.2"></div>
+    <div class="layer village" data-depth="0.35"></div>
+    <div class="layer clouds" data-depth="0.5"></div>
+  </div>
+
+  <!-- Floating particles & weather effects -->
+  <div id="fireflies"></div>
+  <div id="rain"></div>
+  <div id="snow"></div>
+  <div id="leaves"></div>
+
+  <div id="app">
+    <header class="top">
+      <div class="brand">
+        <span class="logo">🌿</span>
+        <h1> Weather App</h1>
+      </div>
+      <div class="controls">
+        <input id="cityInput" placeholder="Search city…">
+        <button id="searchBtn" class="btn">Search</button>
+        <button id="geoBtn" class="btn ghost" title="Use my location">📍</button>
+
+        <div class="toggle">
+          <label class="switch">
+            <input id="unitToggle" type="checkbox">
+            <span class="slider"></span>
+          </label>
+          <small id="unitLabel">°C</small>
+        </div>
+
+        <button id="soundBtn" class="btn ghost" title="Ambient sound">♪</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="panel current glass">
+        <div class="row">
+          <div class="col left">
+            <div class="cityline">
+              <h2 id="city">—</h2>
+              <span id="localtime" class="chip">--:--</span>
+            </div>
+            <p id="desc" class="desc">—</p>
+            <div class="stats">
+              <div class="temp">
+                <span id="tempVal">--</span><span id="tempUnit">°C</span>
+              </div>
+              <div class="mini">
+                <span id="humidity">Hum: —%</span>
+                <span id="wind">Wind: — m/s</span>
+                <span id="feel">Feels: —°</span>
+              </div>
+            </div>
+          </div>
+          <div class="col right">
+            <div id="iconWrap" class="icon-wrap">
+              <img id="icon" alt="" />
+            </div>
+          </div>
+        </div>
+
+        <!-- character + advice -->
+        <div id="character" class="character">
+          <div class="sprite soot"></div>
+          <div id="advice" class="bubble">Welcome! Ask the sky ☁️</div>
+        </div>
+      </section>
+
+      <section class="panel forecast glass">
+        <h3>5-Day Forecast</h3>
+        <div id="forecast" class="carousel"></div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <small> &copy Warija Weather App 2025</small>
+    </footer>
+  </div>
+
+  <div id="loader" class="loader" hidden>
+    <div class="soot-loader"></div>
+    <span>Know Todays Weather..</span>
+  </div>
+
+  <!-- optional local files you can drop in the project root -->
+  <!-- <audio id="ambient" src="ambient.mp3" loop preload="auto"></audio> -->
+
+  <script src="script.js" defer></script>
+</body>
+</html>
